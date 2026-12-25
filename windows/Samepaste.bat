@@ -14,6 +14,6 @@ if not errorlevel 1 (
   if not "%~1"=="quiet" start "" %PAGE%
   exit /b 0
 )
-if not "%~1"=="quiet" start "" /min cmd /c "timeout /t 2 >nul & start %PAGE%"
+if not "%~1"=="quiet" start "" /min cmd /c "curl -s -o nul --retry 60 --retry-delay 1 --retry-connrefused %PAGE% & start %PAGE%"
 node\node.exe --disable-warning=ExperimentalWarning server\server.mjs
 pause
