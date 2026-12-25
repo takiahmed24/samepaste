@@ -1,0 +1,3 @@
+{ "id": "/", "name": "Samepaste", "short_name": "Samepaste", "start_url": "/", "scope": "/", "display": "standalone",
+  "background_color": "#dfe3ea", "theme_color": "#27367f",
+  "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png" }] }

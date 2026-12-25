@@ -1,0 +1,12 @@
+node_modules/
+data/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+*.jks
+*.keystore
+key.properties
+*.log
+# the iPhone uses the web page, there is no iOS app
+app/ios/

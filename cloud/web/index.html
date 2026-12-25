@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Samepaste">
+<meta name="theme-color" content="#27367f">
+<meta name="robots" content="noindex">
+<title>Samepaste</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Samepaste</h1>
+  <p id="status" role="status">Opening</p>
+  <button id="devicesBtn" class="onblue" hidden>Devices</button>
+</header>
+
+<main id="homeView" hidden>
+  <h2>Put Samepaste on your Home Screen</h2>
+  <ol>
+    <li id="homeCopy">Copy the code. It works once, for 10 minutes.
+      <div id="homeCode"></div>
+      <button id="copyCode" class="main wide">Copy code</button></li>
+    <li>Tap the Share button in Safari, then Add to Home Screen.</li>
+    <li>Open Samepaste from the Home Screen and tap Paste code.</li>
+  </ol>
+  <p id="homeNoCode">For a code: on the PC press Devices, then Add a device, and scan the first picture.</p>
+  <button id="stayHere" class="linklike">Use it in Safari instead</button>
+</main>
+
+<main id="pairView" hidden>
+  <h2>Connect this device</h2>
+  <a id="openApp" class="button" hidden>Open in the app</a>
+  <p>On the PC, press Devices, then Add a device. Use the long code.</p>
+  <form id="pairForm">
+    <label for="code">Code</label>
+    <textarea id="code" rows="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required></textarea>
+    <button type="button" id="pasteCode" class="wide">Paste code</button>
+    <label for="deviceName">Name of this device</label>
+    <input id="deviceName" maxlength="40" autocomplete="off" required>
+    <button class="main wide" id="joinBtn">Connect</button>
+    <p id="pairError" class="error" role="alert"></p>
+  </form>
+</main>
+
+<main id="appView" hidden>
+  <form id="compose">
+    <button type="button" id="pasteBtn" class="main">Paste and send</button>
+    <label for="text" class="hide">Text to share</label>
+    <textarea id="text" rows="3" placeholder="Or type here"></textarea>
+    <div class="row">
+      <button type="button" id="attach">Add photo or file</button>
+      <button id="sendBtn">Send to all</button>
+    </div>
+    <input id="files" type="file" multiple hidden>
+  </form>
+  <ol id="list"></ol>
+  <p id="empty" hidden>Nothing here yet. Paste something above and it shows on every connected device.</p>
+</main>
+
+<dialog id="devicesDlg" aria-labelledby="devTitle">
+  <h2 id="devTitle">Devices</h2>
+  <ul id="deviceList"></ul>
+  <p>New devices are added on the PC.</p>
+  <div class="row">
+    <button id="closeDevices">Close</button>
+    <button id="leave">Disconnect this device</button>
+  </div>
+</dialog>
+
+<dialog id="askDlg" aria-labelledby="askText">
+  <p id="askText"></p>
+  <div class="row"><button id="askNo">Cancel</button><button id="askYes" class="main">Delete</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "samepaste",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./web", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "SPACE", "class_name": "Space" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Space"] }],
+  "ratelimits": [{ "name": "CLAIM_LIMIT", "namespace_id": "4747", "simple": { "limit": 10, "period": 60 } }]
+}

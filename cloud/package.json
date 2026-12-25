@@ -1,0 +1,13 @@
+{
+  "name": "samepaste-cloud",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "stamp": "node stamp.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

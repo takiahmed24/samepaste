@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Samepaste">
+<meta name="theme-color" content="#27367f">
+<title>Samepaste</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Samepaste</h1>
+  <p id="status" role="status">Connecting</p>
+  <button id="devicesBtn" class="onblue" hidden>Devices</button>
+</header>
+
+<main id="pairView" hidden>
+  <h2>Connect this device</h2>
+  <p id="homeTip" hidden>First put this page on your Home Screen: tap Share, then Add to Home Screen. Open Samepaste from there and enter the code.</p>
+  <p>On the PC, press Devices, then Add a device. Type the 6 numbers it shows.</p>
+  <form id="pairForm">
+    <label for="code">Code</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+    <label for="deviceName">Name of this device</label>
+    <input id="deviceName" maxlength="40" required>
+    <button class="main">Connect</button>
+    <p id="pairError" class="error" role="alert"></p>
+  </form>
+</main>
+
+<main id="appView" hidden>
+  <form id="compose">
+    <label for="text" class="hide">Text to share</label>
+    <textarea id="text" rows="3" placeholder="Paste or type here"></textarea>
+    <div class="row">
+      <button type="button" id="attach">Add photo or file</button>
+      <button class="main" id="sendBtn">Send to all</button>
+    </div>
+    <input id="files" type="file" multiple hidden>
+    <div id="uploads"></div>
+  </form>
+  <ol id="list"></ol>
+  <p id="empty" hidden>Nothing here yet. Paste something above and it shows on every connected device.</p>
+</main>
+
+<dialog id="devicesDlg" aria-labelledby="devTitle">
+  <h2 id="devTitle">Devices</h2>
+  <ul id="deviceList"></ul>
+  <div id="cloudCode" class="code" hidden>
+    <img id="cloudQr" alt="QR code to add a device from anywhere" width="180" height="180">
+    <div>
+      <p>Works anywhere, also when this PC is off. Scan with the phone's camera.</p>
+      <p>Or type this code in the Samepaste app:</p>
+      <p id="cloudText"></p>
+      <p id="cloudLife"></p>
+    </div>
+  </div>
+  <p id="cloudError" class="error" role="alert"></p>
+  <div id="pairCode" class="code" hidden>
+    <img id="qr" alt="QR code with the address of this PC" width="180" height="180">
+    <div>
+      <p id="wifiOnly" hidden>Only on this Wi-Fi:</p>
+      <p>iPhone: scan with the Camera.<br>Android: open the Samepaste app.</p>
+      <p id="address"></p>
+      <p>Then enter this code:</p>
+      <p id="bigCode"></p>
+      <p id="codeLife"></p>
+    </div>
+  </div>
+  <div class="row">
+    <button id="closeDevices">Close</button>
+    <button id="addDevice" class="main" hidden>Add a device</button>
+  </div>
+</dialog>
+
+<dialog id="askDlg" aria-labelledby="askText">
+  <p id="askText"></p>
+  <div class="row"><button id="askNo">Cancel</button><button id="askYes" class="main">Delete</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
