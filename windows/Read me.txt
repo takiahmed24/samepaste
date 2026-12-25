@@ -1,0 +1,27 @@
+Samepaste for Windows
+
+START
+Double-click Samepaste.bat. A window opens and stays open, and the page opens in your browser.
+Close the window to stop.
+
+WINDOWS ASKS ABOUT THE FIREWALL
+Allow it for private networks. Without that, your phone cannot reach this PC.
+If the phone still finds nothing, check that your Wi-Fi is set to "Private" in the Windows
+network settings, and that the phone is on the same Wi-Fi.
+
+ADD YOUR PHONE
+On the page press Devices, then Add a device.
+
+START WITH WINDOWS
+Only if you want it: double-click "Start with Windows.bat". Run it again to turn it off.
+
+UPDATE
+Close Samepaste and unzip the new version. Your items stay where they are, in
+%LOCALAPPDATA%\Samepaste. If you moved to a new folder and use "Start with Windows", turn it
+off and on again.
+
+REMOVE
+Turn off "Start with Windows", delete this folder and delete %LOCALAPPDATA%\Samepaste.
+That last folder holds all your items.
+
+Code and help: https://github.com/takiahmed24/samepaste

@@ -1,9 +1,10 @@
 {
   "name": "samepaste",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
+  "license": "MIT",
   "type": "module",
-  "scripts": { "start": "node server/server.mjs", "test": "node --test \"test/*.test.mjs\"" },
+  "scripts": { "start": "node server/server.mjs", "windows": "node windows/build.mjs", "test": "node --test \"test/*.test.mjs\"" },
   "engines": { "node": ">=22.13" },
   "dependencies": { "qrcode": "^1.5.4" }
 }
